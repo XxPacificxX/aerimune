@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Living air shield demo</title>
+<meta name="claude:search" content="An interactive simulation of a room-by-room air protection system. Simulated sensors in four rooms report a viral signal; the system confirms readings, turns on ventilation, UV-C and HEPA cleaning, logs events, and blocks simulated security threats. It looks like a building control room with a floor plan, live readouts, a trend chart and an event log.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#fff,#1f2327);--ink:light-dark(#0d0f11,#eef1f3);--mute:light-dark(#55606a,#9aa5ae);--line:light-dark(#b9c2c9,#333a40);--red:#e8251a;--amber:light-dark(#b86e00,#f0a531);--ok:light-dark(#1d7a46,#4cc27f);--blue:light-dark(#1f5fd1,#6ea0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;margin:0;line-height:1.05}
+h1{font-size:clamp(30px,4.5vw,46px)}
+h2{font-size:20px;margin-bottom:10px}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header p{margin:8px 0 0;color:var(--mute);max-width:68ch}
+.note{font-size:13px;color:var(--mute)}
+.top{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-top:20px}
+@media(max-width:820px){.top,.low{grid-template-columns:minmax(0,1fr)!important}}
+.panel{background:var(--panel);border-radius:10px;padding:16px}
+svg{display:block;width:100%;height:auto}
+.room rect.fill{transition:fill .4s}
+@media(prefers-reduced-motion:reduce){.room rect.fill{transition:none}.pulse{animation:none!important}}
+.pulse{animation:p 1.2s ease-in-out infinite}
+@keyframes p{50%{opacity:.35}}
+.strips{display:grid;gap:10px;align-content:start}
+.strip{background:var(--panel);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.strip b{font-family:"Inter Tight",sans-serif;font-size:17px}
+.strip .val{font-family:"Inter Tight",sans-serif;font-size:28px;font-weight:700;text-align:right}
+.bar{grid-column:1/-1;height:8px;background:var(--line);border-radius:4px;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--ok);border-radius:4px}
+.bar s{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink)}
+.tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.tag{padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.tag.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.tag.warn{background:var(--red);border-color:var(--red);color:#fff}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button,select{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button.main{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+button.alarm{border-color:var(--red);color:var(--red)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+label{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+input[type=range]{width:160px;accent-color:var(--ink)}
+.low{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-top:16px}
+#log{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto;font-size:14px}
+#log li{padding:6px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px}
+#log time{color:var(--mute);font-variant-numeric:tabular-nums}
+#log .r{color:var(--red);font-weight:600}#log .g{color:var(--ok);font-weight:600}#log .b{color:var(--blue);font-weight:600}
+.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.loop div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--mute)}
+.loop div.act{border-color:var(--ink);color:var(--ink)}
+.loop strong{display:block;font-family:"Inter Tight",sans-serif;font-size:15px;color:var(--ink)}
+@media(max-width:520px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.prot{display:grid;gap:8px;margin-top:8px}
+.prot .row{display:flex;justify-content:space-between;gap:8px;font-size:14px;border-bottom:1px solid var(--line);padding:6px 0}
+</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+<header>
+<h1>Living air shield: live demo</h1>
+<p>Four rooms, each with a sensor. The system senses the air, confirms a reading, cleans the room, and learns from the trend. A security layer guards the whole network.</p>
+<p class="note">Everything on this page is simulated. No real sensors, viruses or networks are involved.</p>
+</header>
+
+<div class="top">
+<div class="panel">
+<svg id="plan" viewBox="0 0 600 380" role="img" aria-label="Floor plan of four rooms coloured by viral signal"></svg>
+<div class="loop" id="loopView">
+<div data-k="sense"><strong>Sense</strong>Sensors sample air every second</div>
+<div data-k="decide"><strong>Decide</strong>2 readings in a row over the line</div>
+<div data-k="respond"><strong>Respond</strong>Fresh air, UV-C and HEPA on</div>
+<div data-k="learn"><strong>Learn</strong>Building trend and early warning</div>
+</div>
+<div class="controls">
+<button id="run" class="main">Pause</button>
+<select id="room" aria-label="Room for the event"></select>
+<button id="outbreak" class="alarm">Start outbreak</button>
+<button id="dust">Dust spike (false alarm)</button>
+<button id="reset">Reset</button>
+</div>
+<div class="controls">
+<label for="thr">Alert line <input id="thr" type="range" min="20" max="80" value="45"> <span id="thrV">45</span></label>
+<label for="spd">Speed <input id="spd" type="range" min="1" max="5" value="2"> <span id="spdV">2×</span></label>
+</div>
+</div>
+<div class="strips" id="strips"></div>
+</div>
+
+<div class="low">
+<div class="panel">
+<h2 id="trendTitle">Building trend</h2>
+<svg id="chart" viewBox="0 0 600 220" role="img" aria-label="Viral signal over time for each room"></svg>
+<p class="note">Each line is one room. The dashed line is the alert line.</p>
+</div>
+<div class="panel">
+<h2>Protect: network security</h2>
+<div class="prot" id="prot"></div>
+<div class="controls">
+<button id="intruder">Unknown device connects</button>
+<button id="tamper">Tampered sensor software</button>
+</div>
+</div>
+</div>
+
+<div class="panel" style="margin-top:16px">
+<h2>Event log</h2>
+<ul id="log"></ul>
+</div>
+</div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const rooms=[
+ {id:'a',name:'Classroom 101',x:20,y:20,w:270,h:160},
+ {id:'b',name:'Classroom 102',x:310,y:20,w:270,h:160},
+ {id:'c',name:'Library',x:20,y:200,w:270,h:160},
+ {id:'d',name:'Nurse office',x:310,y:200,w:270,h:160}
+];
+const H=90;
+let S;
+const fresh=()=>({t:0,running:true,thr:45,spd:2,r:rooms.map(()=>({s:8,over:0,alert:false,outbreak:0,spike:0,iso:false,hist:[]})),log:[],blocked:0,isolated:0,learn:''});
+const boot=d=>{S=d&&d.r?d:fresh();init()};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>S);
+const clock=t=>{const m=Math.floor(t/60),s=t%60;return `${m}:${String(s).padStart(2,'0')}`};
+const add=(cls,msg)=>{S.log.unshift({t:S.t,cls,msg});S.log=S.log.slice(0,60);drawLog()};
+const color=v=>v>=S.thr?'var(--red)':v>=S.thr*0.6?'var(--amber)':'var(--ok)';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function step(){
+ S.t++;
+ S.r.forEach((r,i)=>{
+  if(r.iso){r.hist.push(null);if(r.hist.length>H)r.hist.shift();return}
+  let g=(Math.random()-0.5)*4+(8-r.s)*0.15;
+  if(r.outbreak>0){g+=r.alert?-1.2:3.2;r.outbreak--; if(r.outbreak===0)add('g',`${rooms[i].name}: source gone, signal falling`)}
+  if(r.alert)g-=r.s*0.08;
+  let read=Math.max(0,Math.min(100,r.s+g));
+  r.s=read;
+  let shown=read;
+  if(r.spike>0){shown=Math.min(100,read+S.thr*0.9);r.spike--}
+  r.last=shown;
+  if(shown>=S.thr){r.over++}else r.over=0;
+  if(!r.alert&&r.over>=2){r.alert=true;add('r',`${rooms[i].name}: confirmed high signal, fresh air, UV-C and HEPA on`)}
+  else if(!r.alert&&r.over===1&&r.spike===0&&shown-read>5){add('b',`${rooms[i].name}: one-off spike ignored, waiting for a second reading`)}
+  if(r.alert&&shown<S.thr*0.5){r.alert=false;add('g',`${rooms[i].name}: air back to normal, cleaning off`)}
+  r.hist.push(shown);if(r.hist.length>H)r.hist.shift();
+ });
+ const rising=S.r.filter(r=>!r.iso&&r.hist.length>10&&r.hist.at(-1)-r.hist.at(-10)>8).length;
+ const msg=rising>=2?'Early warning: signal rising in more than one room':'';
+ if(msg&&msg!==S.learn)add('r',msg);
+ S.learn=msg;
+ draw();
+}
+
+function init(){
+ $('room').innerHTML=rooms.map((r,i)=>`<option value="${i}">${r.name}</option>`).join('');
+ $('thr').value=S.thr;$('spd').value=S.spd;
+ if(!S.log.length)add('g','System started, all four sensors online');
+ draw();drawLog();loop();
+}
+
+function draw(){
+ $('thrV').textContent=S.thr;$('spdV').textContent=S.spd+'×';$('run').textContent=S.running?'Pause':'Resume';
+ $('plan').innerHTML=rooms.map((m,i)=>{const r=S.r[i],v=Math.round(r.last??r.s);
+  return `<g class="room"><rect class="fill" x="${m.x}" y="${m.y}" width="${m.w}" height="${m.h}" rx="10" fill="${r.iso?'var(--line)':color(v)}" fill-opacity="${r.iso?0.6:0.22}" stroke="${r.iso?'var(--mute)':color(v)}" stroke-width="${r.alert?4:2}"/>
+  <text x="${m.x+16}" y="${m.y+30}" font-family="Inter Tight" font-weight="700" font-size="20" fill="var(--ink)">${m.name}</text>
+  <text x="${m.x+16}" y="${m.y+92}" font-family="Inter Tight" font-weight="700" font-size="48" fill="var(--ink)">${r.iso?'off':v}</text>
+  <text x="${m.x+16}" y="${m.y+118}" font-size="14" fill="var(--mute)">${r.iso?'sensor isolated by security':'viral signal index'}</text>
+  ${r.alert?`<text class="pulse" x="${m.x+m.w-16}" y="${m.y+30}" text-anchor="end" font-size="14" font-weight="600" fill="var(--red)">Cleaning</text>`:''}
+  <g transform="translate(${m.x+m.w-60},${m.y+m.h-52})" opacity="${r.alert?1:0.35}"><rect width="44" height="36" rx="6" fill="none" stroke="var(--ink)" stroke-width="2"/>${[8,16,24].map(y=>`<line x1="8" x2="36" y1="${y+2}" y2="${y+2}" stroke="${r.alert?'var(--blue)':'var(--mute)'}" stroke-width="2.5"/>`).join('')}</g>
+  </g>`}).join('');
+ $('strips').innerHTML=rooms.map((m,i)=>{const r=S.r[i],v=Math.round(r.last??r.s);
+  return `<div class="strip"><b>${m.name}</b><span class="val" style="color:${r.iso?'var(--mute)':color(v)}">${r.iso?'off':v}</span>
+  <div class="bar"><i style="width:${r.iso?0:v}%;background:${color(v)}"></i><s style="left:${S.thr}%"></s></div>
+  <div class="tags"><span class="tag ${r.alert?'on':''}">Fresh air</span><span class="tag ${r.alert?'on':''}">UV-C in duct</span><span class="tag ${r.alert?'on':''}">HEPA</span>${r.over===1&&!r.alert?'<span class="tag warn">Checking</span>':''}${r.iso?'<span class="tag warn">Isolated</span>':''}</div></div>`}).join('');
+ const any=S.r.some(r=>r.alert),chk=S.r.some(r=>r.over===1);
+ document.querySelectorAll('#loopView div').forEach(d=>{const k=d.dataset.k;d.classList.toggle('act',k==='sense'||(k==='decide'&&(chk||any))||(k==='respond'&&any)||(k==='learn'&&!!S.learn))});
+ $('trendTitle').textContent=S.learn||'Building trend: steady';
+ drawChart();drawProt();
+}
+
+function drawChart(){
+ const W=600,Hh=220,p=28,cols=['var(--blue)','var(--amber)','var(--ok)','var(--red)'];
+ const X=i=>p+i*(W-p-8)/(H-1),Y=v=>Hh-20-(v/100)*(Hh-40);
+ let s=`<line x1="${p}" x2="${W-8}" y1="${Y(S.thr)}" y2="${Y(S.thr)}" stroke="var(--ink)" stroke-dasharray="5 5"/>`;
+ [0,50,100].forEach(v=>s+=`<text x="${p-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v}</text><line x1="${p}" x2="${W-8}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/>`);
+ S.r.forEach((r,i)=>{const off=H-r.hist.length;let d='',pen=false;r.hist.forEach((v,j)=>{if(v==null){pen=false;return}d+=`${pen?'L':'M'}${X(j+off).toFixed(1)} ${Y(v).toFixed(1)}`;pen=true});
+  s+=`<path d="${d}" fill="none" stroke="${cols[i]}" stroke-width="2.5"/>`;
+  const lv=r.hist.at(-1);if(lv!=null)s+=`<text x="${W-12}" y="${Y(lv)-6}" text-anchor="end" font-size="12" font-weight="600" fill="${cols[i]}">${rooms[i].name}</text>`});
+ $('chart').innerHTML=s;
+}
+function drawProt(){
+ const rows=[['Sensors online',`${S.r.filter(r=>!r.iso).length} of 4`],['Unknown devices blocked',S.blocked],['Sensors isolated for tampering',S.isolated],['Software check','Signed and verified']];
+ $('prot').innerHTML=rows.map(([a,b])=>`<div class="row"><span>${a}</span><strong>${esc(b)}</strong></div>`).join('');
+}
+function drawLog(){
+ $('log').innerHTML=S.log.map(e=>`<li><time>${clock(e.t)}</time><span class="${e.cls}">${esc(e.msg)}</span></li>`).join('');
+}
+let timer;
+function loop(){clearInterval(timer);if(S.running)timer=setInterval(step,1000/S.spd)}
+
+$('run').onclick=()=>{S.running=!S.running;loop();draw()};
+$('outbreak').onclick=()=>{const i=+$('room').value;S.r[i].outbreak=40;add('r',`${rooms[i].name}: simulated outbreak started`)};
+$('dust').onclick=()=>{const i=+$('room').value;S.r[i].spike=1;add('b',`${rooms[i].name}: simulated dust spike`)};
+$('reset').onclick=()=>{const run=S.running;S=fresh();S.running=run;init()};
+$('thr').oninput=e=>{S.thr=+e.target.value;draw()};
+$('spd').oninput=e=>{S.spd=+e.target.value;loop();draw()};
+$('intruder').onclick=()=>{S.blocked++;add('b','Unknown device tried to join the sensor network: blocked and reported');drawProt()};
+$('tamper').onclick=()=>{const i=+$('room').value,r=S.r[i];if(r.iso)return;r.iso=true;r.alert=false;S.isolated++;add('r',`${rooms[i].name}: sensor software failed its signature check, sensor isolated`);
+ setTimeout(()=>{r.iso=false;r.s=8;r.over=0;add('g',`${rooms[i].name}: verified software restored, sensor back online`);draw()},8000);draw()};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
