@@ -19,7 +19,11 @@ This is a student research concept and a simulated demo, prepared as a pitch to 
 | [`docs/architecture.md`](docs/architecture.md) | Computer architecture: room unit, building hub, dashboard, security layer |
 | [`docs/biosensor-design.md`](docs/biosensor-design.md) | Concept-level design of the sensor cartridge |
 | [`aerimune/`](aerimune) | Python simulation of the whole system (no dependencies) |
-| [`tests/`](tests) | 14 unit tests |
+| [`aerimune/biosensor/`](aerimune/biosensor) | Biosensor science models: binding, calibration fitting, detection limit, drift, cartridge health |
+| [`aerimune/hub.py`](aerimune/hub.py) | Building hub server that accepts only signed readings |
+| [`firmware/room-unit/`](firmware/room-unit) | ESP32 firmware and parts list for a safe CO2 and fan prototype |
+| [`docs/bench-demo-glucose.md`](docs/bench-demo-glucose.md) | Safe classroom demo of the sensing principle with glucose test strips |
+| [`tests/`](tests) | 26 unit tests |
 | [`site/index.html`](site/index.html) | One-page project website for professors |
 | [`brand/`](brand) | Logo, wordmark and brand guide |
 | [`report/Aerimune-report.pdf`](report/Aerimune-report.pdf) | Project report for professors |
@@ -41,6 +45,8 @@ All data in the demo is simulated.
 ```
 python -m aerimune       # scripted scenario: outbreak, dust spike, rogue device, tampered firmware
 python -m unittest -v    # run the tests
+python -m aerimune.hub   # start the building hub on 127.0.0.1:8080
+python -m aerimune.biosensor 0:20 50:55 100:98 200:190 400:350   # fit a calibration curve
 ```
 
 Python 3.9 or newer, nothing to install.
@@ -71,5 +77,7 @@ See [`docs/safety-and-ethics.md`](docs/safety-and-ethics.md) for the full summar
 - [x] Biosensor concept design
 - [x] PDF report
 - [x] Branding and website
+- [x] Biosensor science models, hub server and room-unit firmware
+- [x] Safe classroom bench demo
 - [ ] Pitch deck for a professor
 - [ ] Real CO2 ventilation monitor as a hands-on prototype (optional)

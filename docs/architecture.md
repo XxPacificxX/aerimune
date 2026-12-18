@@ -48,11 +48,18 @@ flowchart LR
 
 The demo uses HMAC-SHA256 so it runs with no extra libraries. A real unit would use public-key signatures (for example Ed25519) with keys stored in the secure element.
 
+## Real components in this repo
+
+- **Hub server:** `python -m aerimune.hub` runs the building hub over HTTP. It rejects unknown devices, bad signatures and replayed readings, and returns fan, HEPA and UV-C commands.
+- **Room-unit firmware:** `firmware/room-unit/room-unit.ino` runs on an ESP32 with a CO2 sensor, signs each reading in the same format the hub checks, and falls back to its own rule if the hub is down.
+- **Biosensor models:** `aerimune/biosensor/` covers binding kinetics, calibration fitting, detection limit, drift correction and cartridge health.
+
 ## Running the code
 
 ```
 python -m aerimune          # run a scripted scenario and print the event log
-python -m unittest -v       # run the 14 tests
+python -m unittest -v       # run the 26 tests
+python -m aerimune.hub      # start the hub
 ```
 
 Requires Python 3.9 or newer. No other dependencies.

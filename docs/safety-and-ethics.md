@@ -32,3 +32,14 @@ This is a design and research proposal only. Design, writing and simulation are 
 - **Fairness:** a low-cost unit for schools and clinics that can't afford building-wide systems.
 - **Misuse:** detection and air cleaning only; no biological agents; defensive security only.
 - **Honesty:** presented as a concept, crediting existing work, with no claims of tested performance.
+
+## Safety of what has been built
+
+| Part | Why it is safe and legal |
+| --- | --- |
+| Simulation and biosensor models (`aerimune/`) | Software only; mathematical models with illustrative numbers |
+| Building hub (`aerimune/hub.py`) | Listens on the local computer by default; accepts only registered, signed readings; defends only the owner's own devices |
+| Room-unit prototype (`firmware/room-unit/`) | USB 5 V only, CO2 sensor and a fan; no mains wiring, no UV-C, no biological material |
+| Glucose bench demo (`docs/bench-demo-glucose.md`) | Food-grade glucose and over-the-counter test strips; no blood, no pathogens; done with a teacher present |
+
+Anything beyond this, such as building a real virus-sensing cartridge, needs a licensed partner lab and its Institutional Biosafety Committee.
