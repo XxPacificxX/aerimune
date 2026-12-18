@@ -1,6 +1,7 @@
 # Aerimune
 
 A concept for a room-level air protection system that works like a living organism. It **senses** the air, **decides** when a reading is real, **responds** with proven air cleaning, and **learns** from building-wide trends. A security layer **protects** the device and its network.
+
 *Aerimune* combines "aero" (air) and "immune": an immune system for a room.
 
 
