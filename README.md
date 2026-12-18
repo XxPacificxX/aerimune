@@ -14,6 +14,11 @@ This is a student research concept and a simulated demo, prepared as a pitch to 
 | [`demo/index.html`](demo/index.html) | Interactive simulated dashboard: four rooms, alerts, air cleaning, trend chart, security panel |
 | [`docs/concept-brief.md`](docs/concept-brief.md) | The product idea, first target, how it works, and existing work |
 | [`docs/safety-and-ethics.md`](docs/safety-and-ethics.md) | What the project will and will not do, and which reviews would apply later |
+| [`docs/architecture.md`](docs/architecture.md) | Computer architecture: room unit, building hub, dashboard, security layer |
+| [`docs/biosensor-design.md`](docs/biosensor-design.md) | Concept-level design of the sensor cartridge |
+| [`aerimune/`](aerimune) | Python simulation of the whole system (no dependencies) |
+| [`tests/`](tests) | 14 unit tests |
+| [`report/Aerimune-report.pdf`](report/Aerimune-report.pdf) | Project report for professors |
 
 ## Run the demo
 
@@ -26,6 +31,15 @@ In the demo:
 3. Press **Tampered sensor software**: the sensor is isolated until verified software is restored.
 
 All data in the demo is simulated.
+
+## Run the simulation
+
+```
+python -m aerimune       # scripted scenario: outbreak, dust spike, rogue device, tampered firmware
+python -m unittest -v    # run the tests
+```
+
+Python 3.9 or newer, nothing to install.
 
 ## How it works
 
@@ -49,5 +63,8 @@ See [`docs/safety-and-ethics.md`](docs/safety-and-ethics.md) for the full summar
 - [x] Concept brief
 - [x] Safety and ethics summary
 - [x] Simulated dashboard demo
+- [x] System software and computer architecture
+- [x] Biosensor concept design
+- [x] PDF report
 - [ ] Pitch deck for a professor
 - [ ] Real CO2 ventilation monitor as a hands-on prototype (optional)
