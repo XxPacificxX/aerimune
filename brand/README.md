@@ -1,0 +1,43 @@
+# Aerimune brand guide
+
+**Aerimune** = *aero* (air) + *immune*. An immune system for a room.
+
+![Aerimune logo](logo.svg)
+
+## Logo
+
+A ring of protected air around a calm core. The coral dot is the one particle the system has noticed. Files:
+
+- [`logo.svg`](logo.svg): the mark on its own
+- [`wordmark.svg`](wordmark.svg): mark plus name, for headers and slides
+
+Keep clear space around the mark equal to the size of the coral dot. Don't recolour, stretch or add effects.
+
+## Colours
+
+| Name | Hex | Use |
+| --- | --- | --- |
+| Aerimune blue | `#1660d9` | Primary: logo, headings, buttons |
+| Ink | `#0c1a2b` | Body text, dark backgrounds |
+| Air | `#e8f1ff` | Light panels and backgrounds |
+| Signal coral | `#ff5a4e` | Accent only: alerts and the one thing that matters |
+| White | `#ffffff` | Page background |
+
+Use coral sparingly. One coral element per screen or slide.
+
+## Type
+
+- Headings: **Sora** 600 to 700 (Google Fonts)
+- Body: **Inter** 400 to 600 (Google Fonts)
+- Fallback: system sans-serif. The PDF report uses Helvetica.
+
+## Voice
+
+Calm, clear and honest. Say what the system does in plain words, label simulated data, and never promise medical results.
+
+- Yes: "Aerimune notices when a room's air changes and cleans it."
+- No: "Aerimune destroys all viruses."
+
+## Tagline
+
+"An immune system for a room."

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aerimune</title>
+<meta name="claude:search" content="A one-page project website for Aerimune, a student research concept for a room-level system that detects airborne viruses and cleans the air. It explains the problem, the sense-decide-respond-learn loop, the computer architecture, the sensor cartridge design and the safety plan, with a link to a live simulated demo. Bright blue and white, with an illustrated classroom under a protective air ring.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1524);--ink:light-dark(#0c1a2b,#eaf1fb);--mute:light-dark(#4d5d72,#a3b3c8);--blue:light-dark(#1660d9,#5b93ff);--air:light-dark(#e8f1ff,#12233b);--coral:#ff5a4e;--line:light-dark(#c9d6e8,#24384f);--deep:#0c1a2b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(36px,5.4vw,56px)}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:14px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:66ch}
+a{color:var(--blue)}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+nav .brand{display:flex;align-items:center;gap:10px;font:700 20px Sora,sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:18px;overflow-x:auto;font-size:15px}
+nav .links a{color:var(--mute);text-decoration:none;flex:none;padding:10px 0}
+nav .links a:hover{color:var(--ink)}
+.hero{background:var(--blue);color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.hero p{font-size:19px;color:#e6eeff}
+.hero .note{font-size:14px;color:#cfdcff}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none}
+.btn.p{background:#fff;color:#0c1a2b}.btn.s{border:2px solid #fff;color:#fff}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:820px){.hero .in,.two{grid-template-columns:minmax(0,1fr)!important}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;margin-top:24px}
+.figs b{display:block;font:700 44px Sora,sans-serif;color:var(--blue);line-height:1}
+.figs span{color:var(--mute);font-size:15px}
+.air{background:var(--air)}
+.loop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px;counter-reset:s}
+@media(max-width:820px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.loop{grid-template-columns:minmax(0,1fr)}}
+.loop div{background:var(--bg);border-radius:14px;padding:20px}
+.loop div:first-child{outline:3px solid var(--blue)}
+.loop p{font-size:15px;color:var(--mute);margin:0}
+.protect{margin-top:14px;background:var(--deep);color:#eaf1fb;border-radius:14px;padding:18px 20px}
+.protect b{font-family:Sora,sans-serif}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.tiers{display:grid;gap:12px}
+.tier{border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.tier h3{color:var(--blue)}
+.tier p{font-size:15px;margin:0;color:var(--mute)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Sora,sans-serif;font-size:14px;color:var(--blue)}
+ul.clean{padding-left:18px;margin:0}ul.clean li{margin-bottom:8px}
+.dark{background:var(--deep);color:#eaf1fb}
+.dark p,.dark li{color:#c3d0e2}
+.dark a{color:#8fb4ff}
+.ask{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:22px}
+.ask div{border:1px solid #2b415c;border-radius:14px;padding:18px}
+.ask div:first-child{border-color:var(--coral)}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:no-preference){.ring{animation:spin 40s linear infinite;transform-origin:300px 210px}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav><div class="in">
+<a class="brand" href="#top"><svg width="34" height="34" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="none" stroke="#1660d9" stroke-width="10"/><circle cx="60" cy="60" r="22" fill="#1660d9"/><circle cx="60" cy="60" r="9" fill="#fff"/><circle cx="60" cy="12" r="9" fill="#ff5a4e"/></svg>Aerimune</a>
+<div class="links scroll"><a href="#how">How it works</a><a href="#architecture">Architecture</a><a href="#sensor">Sensor</a><a href="#safety">Safety</a><a href="#ask">The ask</a></div>
+</div></nav>
+
+<header class="band hero" id="top"><div class="in">
+<div>
+<h1>An immune system for a room</h1>
+<p>Aerimune is a student research concept for a small unit that notices airborne viruses early and cleans a room's air before an outbreak can grow.</p>
+<div class="btns"><a class="btn p" href="https://claude.ai/artifact/MqC9hv6QEK3kCamnkcL3oz">Try the live demo</a><a class="btn s" href="#how">See how it works</a></div>
+<p class="note" style="margin-top:18px">Concept stage. All demo data is simulated. Not a medical device.</p>
+</div>
+<svg viewBox="0 0 600 420" role="img" aria-label="A classroom protected by a ring of clean air with a small Aerimune unit on the wall">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f78ec"/><stop offset="1" stop-color="#1a5ccc"/></linearGradient>
+<linearGradient id="win" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfe0ff"/><stop offset="1" stop-color="#e9f5ff"/></linearGradient>
+</defs>
+<rect x="60" y="70" width="480" height="300" rx="18" fill="url(#wall)"/>
+<rect x="60" y="300" width="480" height="70" rx="0" fill="#0f4fb8"/>
+<rect x="60" y="352" width="480" height="18" rx="0" fill="#0b3f95"/>
+<rect x="92" y="104" width="150" height="110" rx="8" fill="url(#win)"/>
+<line x1="167" y1="104" x2="167" y2="214" stroke="#9cc6ef" stroke-width="4"/>
+<line x1="92" y1="159" x2="242" y2="159" stroke="#9cc6ef" stroke-width="4"/>
+<rect x="290" y="110" width="210" height="96" rx="6" fill="#0d3a2f" opacity=".9"/>
+<text x="306" y="146" font-family="Sora,sans-serif" font-size="18" fill="#dff7ea">Today: air quality</text>
+<path d="M306 182 q20 -16 40 0 t40 0 t40 0 t40 0" fill="none" stroke="#dff7ea" stroke-width="3"/>
+<g fill="#0b3f95"><rect x="120" y="262" width="110" height="12" rx="4"/><rect x="132" y="274" width="8" height="40"/><rect x="212" y="274" width="8" height="40"/>
+<rect x="360" y="262" width="110" height="12" rx="4"/><rect x="372" y="274" width="8" height="40"/><rect x="452" y="274" width="8" height="40"/></g>
+<g fill="#ffd2b8"><circle cx="175" cy="226" r="16"/><circle cx="415" cy="226" r="16"/></g>
+<g fill="#ff9b6a"><path d="M150 262 q25 -30 50 0z"/></g><g fill="#7fd1b0"><path d="M390 262 q25 -30 50 0z"/></g>
+<g transform="translate(268,226)"><rect width="64" height="52" rx="10" fill="#ffffff"/><rect x="0" y="40" width="64" height="12" rx="0" fill="#dde7f6"/><circle cx="32" cy="22" r="12" fill="none" stroke="#1660d9" stroke-width="4"/><circle cx="32" cy="22" r="5" fill="#1660d9"/><circle cx="52" cy="10" r="4" fill="#ff5a4e"/></g>
+<g class="ring" fill="none" stroke="#ffffff" stroke-linecap="round">
+<circle cx="300" cy="210" r="196" stroke-width="3" stroke-dasharray="2 16" opacity=".7"/>
+<circle cx="300" cy="210" r="176" stroke-width="2" stroke-dasharray="40 22" opacity=".45"/>
+</g>
+<circle cx="300" cy="14" r="9" fill="#ff5a4e"/>
+<g fill="#ffffff" opacity=".85"><circle cx="110" cy="60" r="4"/><circle cx="520" cy="96" r="5"/><circle cx="560" cy="300" r="4"/><circle cx="40" cy="300" r="5"/></g>
+<text x="300" y="404" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" fill="#e6eeff">Aerimune unit watching the room's air</text>
+</svg>
+</div></header>
+
+<section class="band"><div class="in">
+<h2>The problem: shared air spreads illness first</h2>
+<p>Flu, COVID-19 and RSV spread mostly through indoor air, often before anyone feels sick. Most rooms have no way to notice rising viral material, so they react only after people fall ill.</p>
+<div class="figs">
+<div><b>~5 min</b><span>time to a result in a published university air monitor prototype (about)</span></div>
+<div><b>25</b><span>airborne threats the ARPA-H BRAVE project aims to detect in buildings</span></div>
+<div><b>1 room</b><span>Aerimune's focus: a small, affordable unit for classrooms and clinics</span></div>
+</div>
+</div></section>
+
+<section class="band air" id="how"><div class="in">
+<h2>How it works: sense, decide, respond, learn</h2>
+<p>Aerimune behaves like an immune system. It contains no living cells; "living" describes how it reacts.</p>
+<div class="loop">
+<div><h3>Sense</h3><p>A sealed cartridge samples the air and turns what it detects into an electrical signal.</p></div>
+<div><h3>Decide</h3><p>Two high readings in a row are needed, so a dust spike never sets off a false alarm.</p></div>
+<div><h3>Respond</h3><p>Fresh air goes up, HEPA filtration turns on, and UV-C runs safely inside the duct.</p></div>
+<div><h3>Learn</h3><p>Trends across rooms give the building an early warning when several rooms rise at once.</p></div>
+</div>
+<div class="protect"><b>Protect.</b> Signed software, a device allowlist and signed readings keep the system trustworthy. It defends only devices its owner controls.</div>
+</div></section>
+
+<section class="band" id="architecture"><div class="in two">
+<div>
+<h2>Computer architecture</h2>
+<p>Three tiers on the school's own network. Each tier has working simulation code with 14 passing tests.</p>
+<p><a href="https://claude.ai/artifact/MqC9hv6QEK3kCamnkcL3oz">Open the live demo</a> to watch the tiers react to an outbreak, a false alarm and a tampered sensor.</p>
+</div>
+<div class="tiers">
+<div class="tier"><h3>Room unit</h3><p>Sensor cartridge, microcontroller with a potentiostat front end, secure element chip, and relays for the fan, damper and UV-C.</p></div>
+<div class="tier"><h3>Building hub</h3><p>A small single-board computer that confirms readings, switches cleaning on and off, and watches trends.</p></div>
+<div class="tier"><h3>Dashboard</h3><p>A web page that shows each room's state, the event log and early warnings to staff.</p></div>
+</div>
+</div></section>
+
+<section class="band air" id="sensor"><div class="in">
+<h2>The sensor cartridge</h2>
+<p>A design concept only. Building or testing it would be done by a licensed partner lab under its own safety approvals.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Part</th><th>Job</th><th>Proposed approach</th></tr></thead>
+<tbody>
+<tr><td>Air intake</td><td>Pull air through and gather particles</td><td>Quiet fan and particle collector, like published air samplers</td></tr>
+<tr><td>Recognition surface</td><td>Bind one virus marker and nothing else</td><td>Ready-made antibody fragments or aptamers from licensed suppliers</td></tr>
+<tr><td>Transducer</td><td>Turn binding into a signal</td><td>Electrochemical electrode read as a tiny current</td></tr>
+<tr><td>Housing</td><td>Keep everything sealed</td><td>Disposable cartridge swapped on a schedule</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="safety"><div class="in two">
+<div>
+<h2>Safe and legal by design</h2>
+<p>The project is design, writing and simulation only: no live viruses, no engineered organisms, no testing on people and no medical claims.</p>
+</div>
+<ul class="clean">
+<li><b>Biosafety:</b> any lab work goes through a university Institutional Biosafety Committee under NIH Guidelines.</li>
+<li><b>Medical claims:</b> none. Diagnosing illness would make it an FDA medical device.</li>
+<li><b>UV-C:</b> shielded inside ducts, with an interlock that keeps it off when the enclosure is open.</li>
+<li><b>Privacy:</b> room air only. No cameras, microphones or health records.</li>
+<li><b>Security:</b> defensive only, on systems the owner controls.</li>
+</ul>
+</div></section>
+
+<section class="band dark" id="ask"><div class="in">
+<h2>What I'm asking for</h2>
+<p>I'm looking for faculty guidance to take Aerimune from concept toward a prototype.</p>
+<div class="ask">
+<div><h3>A mentor</h3><p>Review of the design from bioengineering, environmental engineering or computer science.</p></div>
+<div><h3>A project home</h3><p>Advice on an independent study or senior project covering the software and electronics.</p></div>
+<div><h3>A lab connection</h3><p>An introduction to a lab that could evaluate a prototype cartridge with non-infectious control materials.</p></div>
+</div>
+<p style="margin-top:24px">Full details are in the project report and the code repository, available on request.</p>
+<p>Contact: ____________________ (add your school email)</p>
+</div></section>
+
+<footer><div class="in">Aerimune is a student research concept. It credits existing work including ARPA-H's BRAVE project and a Washington University real-time air monitor prototype. All demo data is simulated.</div></footer>
+</body>
+</html>
