@@ -20,10 +20,27 @@ Keep clear space around the mark equal to the size of the coral dot. Don't recol
 | Aerimune blue | `#1660d9` | Primary: logo, headings, buttons |
 | Ink | `#0c1a2b` | Body text, dark backgrounds |
 | Air | `#e8f1ff` | Light panels and backgrounds |
+| Bio teal | `#0f8f7e` (light) / `#3fd0b6` (dark) | Biology chapter, cell membranes, recognition molecules |
 | Signal coral | `#ff5a4e` | Accent only: alerts and the one thing that matters |
 | White | `#ffffff` | Page background |
 
 Use coral sparingly. One coral element per screen or slide.
+
+## Three visual styles
+
+Each science gets its own line-art motif, all in the same palette:
+
+| Chapter | Motif | Lead colour |
+| --- | --- | --- |
+| Biology | Cell membranes, Y-shaped recognition molecules, drifting particles | Bio teal |
+| Chemistry | Hexagonal molecule rings, smooth calibration curves | Aerimune blue |
+| Technology | Circuit traces, signed data links, shield icon | Signal coral on ink |
+
+## Motion
+
+- Hero: a slowly breathing "living cell" of air particles, with a pause button.
+- Scroll: chapters lift into place, the calibration curve draws itself, and the loop section highlights Sense, Decide, Respond and Learn as you scroll.
+- All motion turns off for people who set "reduce motion" on their device. Text is always readable without the animation.
 
 ## Type
 
