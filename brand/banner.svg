@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="Aerimune: an immune system for a room">
+  <defs>
+    <radialGradient id="glow" cx="0.74" cy="0.5" r="0.45"><stop offset="0" stop-color="#5b93ff" stop-opacity="0.45"/><stop offset="1" stop-color="#0c1a2b" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="420" fill="#0c1a2b"/>
+  <rect width="1200" height="420" fill="url(#glow)"/>
+  <g fill="none" stroke="#5b93ff" stroke-opacity="0.35" stroke-width="1.5">
+    <line x1="1000" y1="210" x2="1150" y2="210"/><line x1="890" y1="40" x2="840" y2="0"/><line x1="890" y1="380" x2="840" y2="420"/>
+    <line x1="780" y1="210" x2="700" y2="210"/>
+  </g>
+  <path fill="#1660d9" fill-opacity="0.14" stroke="#3fd0b6" stroke-width="4"
+    d="M888 52 C980 50 1048 120 1050 205 C1052 300 985 370 890 368 C795 370 728 300 730 210 C728 120 800 55 888 52 Z">
+    <animate attributeName="d" dur="6s" repeatCount="indefinite"
+      values="M888 52 C980 50 1048 120 1050 205 C1052 300 985 370 890 368 C795 370 728 300 730 210 C728 120 800 55 888 52 Z;
+              M890 46 C990 60 1040 128 1056 212 C1046 306 980 362 886 374 C790 362 736 296 724 206 C736 116 796 48 890 46 Z;
+              M888 52 C980 50 1048 120 1050 205 C1052 300 985 370 890 368 C795 370 728 300 730 210 C728 120 800 55 888 52 Z"/>
+  </path>
+  <circle cx="890" cy="210" r="56" fill="#5b93ff"/>
+  <circle cx="890" cy="210" r="22" fill="#0c1a2b"/>
+  <g fill="#eaf1fb" fill-opacity="0.85">
+    <circle cx="810" cy="140" r="3"/><circle cx="960" cy="110" r="2.5"/><circle cx="1000" cy="250" r="3"/><circle cx="820" cy="290" r="2.5"/>
+    <circle cx="930" cy="320" r="3"/><circle cx="780" cy="220" r="2"/><circle cx="990" cy="170" r="2"/><circle cx="860" cy="100" r="2.5"/>
+  </g>
+  <g>
+    <circle cx="960" cy="300" r="8" fill="#ff5a4e"/>
+    <animateTransform attributeName="transform" type="rotate" from="0 890 210" to="360 890 210" dur="24s" repeatCount="indefinite"/>
+  </g>
+  <g font-family="Sora, Inter, Arial, sans-serif">
+    <g transform="translate(64,96)">
+      <rect width="86" height="28" rx="14" fill="none" stroke="#3fd0b6"/><text x="43" y="19" text-anchor="middle" font-size="14" fill="#cfe0f5">Biology</text>
+      <rect x="96" width="104" height="28" rx="14" fill="none" stroke="#5b93ff"/><text x="148" y="19" text-anchor="middle" font-size="14" fill="#cfe0f5">Chemistry</text>
+      <rect x="210" width="112" height="28" rx="14" fill="none" stroke="#ff5a4e"/><text x="266" y="19" text-anchor="middle" font-size="14" fill="#cfe0f5">Technology</text>
+    </g>
+    <text x="64" y="198" font-size="60" font-weight="700" fill="#ffffff">Aerimune</text>
+    <text x="64" y="252" font-size="30" font-weight="600" fill="#ffffff">An immune system for a room</text>
+    <text x="64" y="300" font-family="Inter, Arial, sans-serif" font-size="17" fill="#b9c8dc">Senses airborne viruses early, confirms what it sees,</text>
+    <text x="64" y="324" font-family="Inter, Arial, sans-serif" font-size="17" fill="#b9c8dc">and cleans a room's air before an outbreak grows.</text>
+    <text x="64" y="372" font-family="Inter, Arial, sans-serif" font-size="13" fill="#7f95b0">Student research concept. All demo data simulated. Not a medical device.</text>
+  </g>
+</svg>
