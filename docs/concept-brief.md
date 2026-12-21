@@ -1,7 +1,5 @@
 # Concept brief
 
-The editable version of this brief lives in Claude Docs: https://claude.ai/artifact/6zZUsUBgYr4zRhmBnKdx5s
-
 ## Summary
 
 A room-sized "living" protection system: a biosensor that detects airborne viruses, a response unit that cleans the air with already-approved methods, and software that guards the device and its network. It senses, decides, responds and learns like an organism, but contains no engineered living organisms in version 1.

@@ -28,7 +28,7 @@ flowchart LR
 | --- | --- | --- | --- |
 | Room unit | Sensor cartridge, low-power microcontroller with a potentiostat front end, secure element chip, relays for fan, damper and UV-C | Take a reading every few seconds, sign it, drive the equipment | `aerimune/sensor.py`, `aerimune/response.py` |
 | Building hub | Small single-board computer on the school network | Confirm readings, switch cleaning on and off, watch trends across rooms | `aerimune/decision.py`, `aerimune/learning.py`, `aerimune/system.py` |
-| Dashboard | Web page served by the hub | Show each room's state, the event log and early warnings | `demo/index.html` (simulated) |
+| Dashboard | Web page served by the hub | Show each room's state, the event log and early warnings | `site/demo/index.html` (simulated) |
 | Protect | Secure element in each unit, signed firmware, network allowlist | Keep devices and data trustworthy | `aerimune/security.py` |
 
 ## How a reading flows

@@ -1,7 +1,5 @@
 # Safety and ethics summary
 
-The editable version lives in Claude Docs: https://claude.ai/artifact/QENJD4jzayLttWbvdj6PFe
-
 This is a design and research proposal only. Design, writing and simulation are done by the student; any work with biological samples happens only in a licensed lab under its own safety approvals.
 
 ## Scope

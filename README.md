@@ -1,8 +1,8 @@
 <p align="center"><img src="brand/banner.svg" alt="Aerimune: an immune system for a room" width="100%"></p>
 
 <p align="center">
-<a href="https://claude.ai/artifact/MqC9hv6QEK3kCamnkcL3oz"><b>Try the live demo</b></a> ·
-<a href="https://claude.ai/artifact/7wWb19k2U4o9CdtGgWh2S7"><b>Project website</b></a> ·
+<a href="https://xxpacificxx.github.io/aerimune/demo/"><b>Try the live demo</b></a> ·
+<a href="https://xxpacificxx.github.io/aerimune/"><b>Project website</b></a> ·
 <a href="report/Aerimune-report.pdf"><b>Read the report</b></a> ·
 <a href="report/Aerimune-pharmacy-brief.pdf"><b>Pharmacy brief</b></a>
 </p>
@@ -52,7 +52,7 @@ Each room unit signs every reading. A building hub on the school's network confi
 | --- | --- | --- |
 | **Room unit** | Cartridge, microcontroller, secure element, fan, damper and UV-C relays | [`firmware/room-unit/`](firmware/room-unit), [`sensor.py`](aerimune/sensor.py), [`response.py`](aerimune/response.py) |
 | **Building hub** | Confirms readings, switches cleaning, spots trends across rooms | [`hub.py`](aerimune/hub.py), [`decision.py`](aerimune/decision.py), [`learning.py`](aerimune/learning.py) |
-| **Dashboard** | Room status, event log and early warnings | [`demo/index.html`](demo/index.html) |
+| **Dashboard** | Room status, event log and early warnings | [`site/demo/index.html`](site/demo/index.html) |
 | **Protect** | Signed firmware, a device allowlist and signed readings. Defensive only | [`security.py`](aerimune/security.py) |
 
 Full details: [`docs/architecture.md`](docs/architecture.md).
@@ -101,7 +101,19 @@ python -m aerimune.hub             # building hub on 127.0.0.1:8080 (GET /status
 python -m aerimune.biosensor 0:20 50:55 100:98 200:190 400:350   # fit a calibration curve
 ```
 
-Open [`demo/index.html`](demo/index.html) in a browser for the interactive dashboard, or [`site/index.html`](site/index.html) for the project website. To build the real CO2 and fan prototype, see [`firmware/room-unit/`](firmware/room-unit).
+Open [`site/index.html`](site/index.html) in a browser for the project website, or [`site/demo/index.html`](site/demo/index.html) for the interactive dashboard. The `site/` folder is self-contained, so it can be hosted on GitHub Pages or any static host (see [Hosting the website](#hosting-the-website)). To build the real CO2 and fan prototype, see [`firmware/room-unit/`](firmware/room-unit).
+
+## Hosting the website
+
+The `site/` folder holds the website (`index.html`) and the demo (`demo/index.html`). It has no build step, so any static host works. This repo includes a GitHub Actions workflow ([`.github/workflows/pages.yml`](.github/workflows/pages.yml)) that publishes `site/` to GitHub Pages on every push.
+
+To turn it on:
+
+1. GitHub Pages needs either a **public** repo (free) or a GitHub Pro account for a private repo. On Pro, the published website is public even though the code stays private.
+2. Go to **Settings > Pages**, and under **Build and deployment** set **Source** to **GitHub Actions**.
+3. Push any change to `site/`, or run the workflow from the **Actions** tab.
+
+The site will then be at **https://xxpacificxx.github.io/aerimune/** and the demo at **https://xxpacificxx.github.io/aerimune/demo/**.
 
 ## What's in the repo
 
@@ -111,8 +123,7 @@ Open [`demo/index.html`](demo/index.html) in a browser for the interactive dashb
 | [`aerimune/biosensor/`](aerimune/biosensor) | Binding, calibration, detection limit, drift and cartridge health models |
 | [`firmware/room-unit/`](firmware/room-unit) | ESP32 firmware and parts list for a safe, low-voltage prototype |
 | [`tests/`](tests) | 26 unit tests |
-| [`demo/`](demo) | Interactive simulated dashboard |
-| [`site/`](site) | Project website for professors |
+| [`site/`](site) | Project website and the interactive demo (`site/demo/`), ready to host |
 | [`docs/`](docs) | Concept brief, architecture, biosensor design, safety and ethics, bench demo |
 | [`report/`](report) | Full PDF report, a 2-page pharmacy brief, and the scripts that build them |
 | [`brand/`](brand) | Logo, wordmarks for light and dark backgrounds, banner and brand guide |

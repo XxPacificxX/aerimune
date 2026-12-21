@@ -166,7 +166,7 @@ def build(path):
           table([["Tier", "Proposed hardware", "Code module"],
                  ["Room unit", "Sensor cartridge, microcontroller with potentiostat front end, secure element, relays", "sensor.py, response.py"],
                  ["Building hub", "Small single-board computer", "decision.py, learning.py, system.py"],
-                 ["Dashboard", "Web page served by the hub", "demo/index.html"],
+                 ["Dashboard", "Web page served by the hub", "site/demo/index.html"],
                  ["Protect", "Secure element, signed firmware, network allowlist", "security.py"]],
                 [1.1 * inch, 3.3 * inch, 2.1 * inch]),
           P("Key design rules", H2)]
