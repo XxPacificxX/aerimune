@@ -105,15 +105,10 @@ Open [`site/index.html`](site/index.html) in a browser for the project website, 
 
 ## Hosting the website
 
-The `site/` folder holds the website (`index.html`) and the demo (`demo/index.html`). It has no build step, so any static host works. This repo includes a GitHub Actions workflow ([`.github/workflows/pages.yml`](.github/workflows/pages.yml)) that publishes `site/` to GitHub Pages on every push.
+The `site/` folder holds the website (`index.html`) and the demo (`demo/index.html`). It has no build step. The workflow [`.github/workflows/static.yml`](.github/workflows/static.yml) publishes that folder to GitHub Pages on every push to `main`.
 
-To turn it on:
-
-1. GitHub Pages needs either a **public** repo (free) or a GitHub Pro account for a private repo. On Pro, the published website is public even though the code stays private.
-2. Go to **Settings > Pages**, and under **Build and deployment** set **Source** to **GitHub Actions**.
-3. Push any change to `site/`, or run the workflow from the **Actions** tab.
-
-The site will then be at **https://xxpacificxx.github.io/aerimune/** and the demo at **https://xxpacificxx.github.io/aerimune/demo/**.
+- Website: **https://xxpacificxx.github.io/aerimune/**
+- Demo: **https://xxpacificxx.github.io/aerimune/demo/**
 
 ## What's in the repo
 

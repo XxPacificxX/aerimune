@@ -258,7 +258,7 @@ def build(path):
         "Compliance Advisory on UV lights that claim to kill viruses, EPA: epa.gov",
     ]:
         s.append(P(src, SMALL))
-    s.append(P("Code and documents: github.com/XxPacificxX/aerimune (private)", SMALL))
+    s.append(P("Code and documents: github.com/XxPacificxX/aerimune", SMALL))
 
     doc.build(s, onFirstPage=cover, onLaterPages=footer)
 
