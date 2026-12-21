@@ -11,7 +11,7 @@ from reportlab.lib.enums import TA_LEFT
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import inch
-from reportlab.platypus import (KeepTogether, PageBreak, Paragraph, SimpleDocTemplate,
+from reportlab.platypus import (Image, KeepTogether, PageBreak, Paragraph, SimpleDocTemplate,
                                 Spacer, Table, TableStyle)
 
 from aerimune.system import Building
@@ -156,7 +156,7 @@ def build(path):
     title = ParagraphStyle("t", fontName="Helvetica-Bold", fontSize=40, leading=44, textColor=colors.white)
     sub = ParagraphStyle("st", fontName="Helvetica", fontSize=14, leading=19, textColor=colors.white)
     s += [Spacer(1, 0.4 * inch), P("Aerimune", title), Spacer(1, 10), P("An immune system for a room: a research concept for early detection and cleanup of airborne viruses", sub),
-          Spacer(1, 1.5 * inch), logo(90), Spacer(1, 16),
+          Spacer(1, 1.3 * inch), Image(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'brand', 'logo.png'), width=1.3 * inch, height=1.3 * inch, hAlign='LEFT'), Spacer(1, 16),
           P("<b>Project report for faculty review</b>", BODY),
           P("Prepared by Michael, December 2026", SMALL),
           P("This report presents a design concept, a working software simulation and a safety plan. It involves no laboratory work, no live viruses and no engineered organisms.", BODY),
