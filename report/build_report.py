@@ -164,7 +164,7 @@ def build(path):
 
     s += [P("Summary", H1),
           P("Aerimune is a proposed room-sized protection system for schools, clinics and offices. A sealed biosensor cartridge samples the air, software confirms when a reading is real, and the room responds with proven air cleaning: more fresh air, HEPA filtration and UV-C light inside the duct. A dashboard watches trends across rooms, and a security layer keeps the devices and their data trustworthy."),
-          P("The project so far has produced a working Python simulation of the full system with 14 passing tests, an interactive web demo, a computer architecture, a concept-level sensor design and a safety and ethics plan. The ask is for a faculty mentor to review the design and advise on a path to a lab-built prototype."),
+          P("The project so far has produced a working Python simulation of the full system with 26 passing tests, biosensor science models, a building hub server, firmware for a safe CO<sub>2</sub> and fan prototype, an interactive web demo, a computer architecture, a concept-level sensor design and a safety and ethics plan. The ask is for a faculty mentor to review the design and advise on a path to a lab-built prototype."),
           P("The problem", H2),
           P("Respiratory viruses such as flu, COVID-19 and RSV spread mostly through shared indoor air, often before anyone feels sick. A room that notices rising viral material early can increase ventilation and filtration before an outbreak grows."),
           P("How it works", H2), loop_diagram(), Spacer(1, 6),
@@ -201,7 +201,15 @@ def build(path):
         "Classroom 101's rise was confirmed on the second reading and cleaning switched on, then off once the air recovered.",
         "An unknown device was blocked, and the tampered Nurse office sensor was isolated until verified software was restored.",
     ])
-    s += [P("All 14 unit tests pass (<font face='Courier'>python -m unittest -v</font>). They cover the sensor calibration, decision rules, UV-C interlock, trend warnings and all three security checks.", BODY),
+    s += [P("All 26 unit tests pass (<font face='Courier'>python -m unittest -v</font>). They cover the sensor calibration, decision rules, UV-C interlock, trend warnings, all three security checks, the biosensor models and the hub server.", BODY),
+          P("Real components", H2)]
+    s += bullets([
+        "<b>Building hub server</b> (<font face='Courier'>python -m aerimune.hub</font>): accepts only registered, signed readings and rejects tampered or replayed data.",
+        "<b>Room-unit firmware</b>: an ESP32 with a CO<sub>2</sub> sensor and a USB fan runs the same loop on USB power only, as a safe stand-in for the full unit.",
+        "<b>Biosensor models</b>: binding kinetics, calibration fitting from standards, limit of detection, drift correction and cartridge health.",
+        "<b>Classroom bench demo</b>: glucose test strips and food-grade glucose show the same electrochemical sensing principle, with no blood or pathogens.",
+    ])
+    s += [
           PageBreak()]
 
     s += [P("Biosensor design (concept level)", H1),
@@ -261,7 +269,7 @@ def build(path):
         "Compliance Advisory on UV lights that claim to kill viruses, EPA: epa.gov",
     ]:
         s.append(P(src, SMALL))
-    s.append(P("Code and documents: github.com/XxPacificxX/living-air-shield (private)", SMALL))
+    s.append(P("Code and documents: github.com/XxPacificxX/aerimune (private)", SMALL))
 
     doc.build(s, onFirstPage=cover, onLaterPages=footer)
 
