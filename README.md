@@ -3,7 +3,8 @@
 <p align="center">
 <a href="https://claude.ai/artifact/MqC9hv6QEK3kCamnkcL3oz"><b>Try the live demo</b></a> ·
 <a href="https://claude.ai/artifact/7wWb19k2U4o9CdtGgWh2S7"><b>Project website</b></a> ·
-<a href="report/Aerimune-report.pdf"><b>Read the report</b></a>
+<a href="report/Aerimune-report.pdf"><b>Read the report</b></a> ·
+<a href="report/Aerimune-pharmacy-brief.pdf"><b>Pharmacy brief</b></a>
 </p>
 
 Aerimune is a student research concept: a small unit that senses airborne viruses early, confirms what it sees, and cleans a room's air before an outbreak grows. *Aerimune* = *aero* (air) + *immune*.
@@ -113,8 +114,8 @@ Open [`demo/index.html`](demo/index.html) in a browser for the interactive dashb
 | [`demo/`](demo) | Interactive simulated dashboard |
 | [`site/`](site) | Project website for professors |
 | [`docs/`](docs) | Concept brief, architecture, biosensor design, safety and ethics, bench demo |
-| [`report/`](report) | PDF report and the script that builds it |
-| [`brand/`](brand) | Logo, wordmark, banner and brand guide |
+| [`report/`](report) | Full PDF report, a 2-page pharmacy brief, and the scripts that build them |
+| [`brand/`](brand) | Logo, wordmarks for light and dark backgrounds, banner and brand guide |
 
 ## Credits
 

@@ -53,17 +53,6 @@ def table(rows, widths):
     return t
 
 
-def logo(size=60):
-    d = Drawing(size, size)
-    k = size / 120.0
-    d.add(Circle(60 * k, 60 * k, 44 * k, strokeColor=BLUE, strokeWidth=8 * k, fillColor=None))
-    d.add(Circle(60 * k, 60 * k, 22 * k, strokeColor=None, fillColor=BLUE))
-    d.add(Circle(60 * k, 60 * k, 9 * k, strokeColor=None, fillColor=colors.white))
-    d.add(Circle(60 * k, 110 * k, 7 * k, strokeColor=None, fillColor=CORAL))
-    d.add(Circle(103 * k, 35 * k, 5 * k, strokeColor=None, fillColor=BLUE))
-    d.add(Circle(17 * k, 35 * k, 5 * k, strokeColor=None, fillColor=BLUE))
-    return d
-
 
 def arrow(d, x1, y1, x2, y2):
     d.add(Line(x1, y1, x2, y2, strokeColor=MUTE, strokeWidth=1.2))

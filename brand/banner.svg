@@ -8,22 +8,19 @@
     <line x1="1000" y1="210" x2="1150" y2="210"/><line x1="890" y1="40" x2="840" y2="0"/><line x1="890" y1="380" x2="840" y2="420"/>
     <line x1="780" y1="210" x2="700" y2="210"/>
   </g>
-  <path fill="#1660d9" fill-opacity="0.14" stroke="#3fd0b6" stroke-width="4"
-    d="M888 52 C980 50 1048 120 1050 205 C1052 300 985 370 890 368 C795 370 728 300 730 210 C728 120 800 55 888 52 Z">
-    <animate attributeName="d" dur="6s" repeatCount="indefinite"
-      values="M888 52 C980 50 1048 120 1050 205 C1052 300 985 370 890 368 C795 370 728 300 730 210 C728 120 800 55 888 52 Z;
-              M890 46 C990 60 1040 128 1056 212 C1046 306 980 362 886 374 C790 362 736 296 724 206 C736 116 796 48 890 46 Z;
-              M888 52 C980 50 1048 120 1050 205 C1052 300 985 370 890 368 C795 370 728 300 730 210 C728 120 800 55 888 52 Z"/>
-  </path>
-  <circle cx="890" cy="210" r="56" fill="#5b93ff"/>
-  <circle cx="890" cy="210" r="22" fill="#0c1a2b"/>
-  <g fill="#eaf1fb" fill-opacity="0.85">
-    <circle cx="810" cy="140" r="3"/><circle cx="960" cy="110" r="2.5"/><circle cx="1000" cy="250" r="3"/><circle cx="820" cy="290" r="2.5"/>
-    <circle cx="930" cy="320" r="3"/><circle cx="780" cy="220" r="2"/><circle cx="990" cy="170" r="2"/><circle cx="860" cy="100" r="2.5"/>
+  <defs><linearGradient id="bn-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fd0b6"/><stop offset="0.55" stop-color="#1660d9"/><stop offset="1" stop-color="#5b93ff"/></linearGradient></defs>
+  <g transform="translate(890,210) scale(2.6) translate(-60,-60)">
+    <g><g fill="none" stroke="url(#bn-g)" stroke-width="7" stroke-linecap="round"><path d="M66.96 10.49A50 50 0 0 1 109.51 53.04"/><path d="M109.51 66.96A50 50 0 0 1 66.96 109.51"/><path d="M53.04 109.51A50 50 0 0 1 10.49 66.96"/><path d="M10.49 53.04A50 50 0 0 1 53.04 10.49"/></g><animateTransform attributeName="transform" type="rotate" from="0 60 60" to="360 60 60" dur="30s" repeatCount="indefinite"/></g>
+    <g><g fill="none" stroke="#5b93ff" stroke-width="2.5" stroke-linecap="round" opacity="0.8"><path d="M95.35 43.52A39 39 0 0 1 82.37 91.95"/><path d="M24.65 76.48A39 39 0 0 1 37.63 28.05"/></g><animateTransform attributeName="transform" type="rotate" from="360 60 60" to="0 60 60" dur="18s" repeatCount="indefinite"/></g>
+    
+    <g stroke="#5b93ff" stroke-width="2" stroke-linecap="round" opacity="0.6"><line x1="108.50" y1="88.00" x2="111.96" y2="90.00"/><line x1="88.00" y1="108.50" x2="90.00" y2="111.96"/><line x1="32.00" y1="108.50" x2="30.00" y2="111.96"/><line x1="11.50" y1="88.00" x2="8.04" y2="90.00"/><line x1="11.50" y1="32.00" x2="8.04" y2="30.00"/><line x1="32.00" y1="11.50" x2="30.00" y2="8.04"/><line x1="88.00" y1="11.50" x2="90.00" y2="8.04"/><line x1="108.50" y1="32.00" x2="111.96" y2="30.00"/></g>
+  <polygon points="60.00,41.00 76.45,50.50 76.45,69.50 60.00,79.00 43.55,69.50 43.55,50.50" fill="url(#bn-g)"/>
+  <circle cx="60" cy="60" r="6.5" fill="#0c1a2b"/>
+  <line x1="60" y1="41" x2="60" y2="21" stroke="#5b93ff" stroke-width="2"/>
+  <circle cx="60" cy="10" r="7" fill="#ff5a4e"/>
   </g>
-  <g>
-    <circle cx="960" cy="300" r="8" fill="#ff5a4e"/>
-    <animateTransform attributeName="transform" type="rotate" from="0 890 210" to="360 890 210" dur="24s" repeatCount="indefinite"/>
+  <g fill="#eaf1fb" fill-opacity="0.6">
+    <circle cx="700" cy="90" r="2.5"/><circle cx="1080" cy="120" r="3"/><circle cx="1100" cy="320" r="2.5"/><circle cx="690" cy="330" r="2"/><circle cx="760" cy="40" r="2"/><circle cx="1040" cy="380" r="2"/>
   </g>
   <g font-family="Sora, Inter, Arial, sans-serif">
     <g transform="translate(64,96)">
