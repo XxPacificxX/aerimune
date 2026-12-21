@@ -6,10 +6,12 @@
 
 ## Logo
 
-A ring of protected air around a calm core. The coral dot is the one particle the system has noticed. Files:
+A segmented shield ring, like a sensor's scan display, around a hexagonal core (the molecule at the heart of the cartridge). The ring fades from bio teal to Aerimune blue. The coral dot on its stem is the one particle the system has noticed. Files:
 
 - [`logo.svg`](logo.svg): the mark on its own
-- [`wordmark.svg`](wordmark.svg): mark plus name, for headers and slides
+- [`wordmark.svg`](wordmark.svg): mark plus spaced capitals with a coral underline, for light backgrounds
+- [`wordmark-dark.svg`](wordmark-dark.svg): the same for dark backgrounds
+- [`logo-preview.png`](logo-preview.png): preview on light and dark
 
 Keep clear space around the mark equal to the size of the coral dot. Don't recolour, stretch or add effects.
 
