@@ -1,0 +1,24 @@
+<section id="sensing" data-transition="fade">
+<p class="eyebrow">Biology and chemistry</p>
+<h2>Binding becomes a tiny electric current</h2>
+<div class="split">
+<div class="rows">
+<div class="row bio rise" style="--i:0"><p class="kicker">Biology: recognition</p><p class="txt">Ready-made antibody fragments or aptamers on the cartridge catch one viral marker and let dust and pollen pass.</p></div>
+<div class="row rise" style="--i:1"><p class="kicker">Chemistry: transduction</p><p class="txt">Binding changes the current at an electrode, read in nanoamps, the same idea behind a glucose meter.</p></div>
+<div class="row cal rise" style="--i:2"><p class="kicker">Calibration</p><p class="txt">A curve fitted from known standards turns current into a 0 to 100 signal. It levels off as binding sites fill.</p></div>
+</div>
+<div class="chart">
+<svg viewBox="0 0 760 520" width="760" height="520" aria-label="Calibration curve: current rises quickly with the amount of marker, then levels off; a dashed alert line crosses it partway up">
+<line x1="80" y1="450" x2="740" y2="450" stroke="#7F95B0" stroke-width="2"/>
+<line x1="80" y1="60" x2="80" y2="450" stroke="#7F95B0" stroke-width="2"/>
+<line x1="80" y1="270" x2="740" y2="270" stroke="#FF5A4E" stroke-width="3" stroke-dasharray="10 10"/>
+<path d="M80 440 C200 250 340 160 740 120" fill="none" stroke="#1660D9" stroke-width="6" stroke-linecap="round"/>
+<circle cx="236" cy="270" r="10" fill="#FF5A4E"/>
+</svg>
+<p class="lbl" style="left:96px;top:44px">Current (nA)</p>
+<p class="lbl" style="left:260px;top:470px">Amount of marker in the air</p>
+<p class="lbl alert" style="left:560px;top:280px">Alert line</p>
+</div>
+</div>
+<aside>This is the science in one slide. Biology gives us molecules that recognise one viral marker. Chemistry turns that binding into an electrical signal, like a glucose meter does. Calibration tells us what each current means. The code in the repository fits this curve from standards and works out the detection limit. Any real cartridge would be built and tested by a licensed partner lab.</aside>
+</section>

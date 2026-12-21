@@ -1,0 +1,12 @@
+<section id="evidence" class="foot" data-transition="fade">
+<p class="eyebrow">What already works</p>
+<h2>The simulation handles the four cases that matter</h2>
+<div class="grid">
+<div class="case rise" style="--i:0"><p class="what">Dust spike</p><p class="txt">One high reading is ignored. The system waits for a second reading before acting.</p></div>
+<div class="case rise" style="--i:1"><p class="what">Real rise in a classroom</p><p class="txt">Confirmed on the second reading. Fresh air, HEPA and UV-C turn on, then off once the air recovers.</p></div>
+<div class="case rise" style="--i:2"><p class="what">Unknown device joins</p><p class="txt">Blocked and logged. Only registered sensors can send readings.</p></div>
+<div class="case rise" style="--i:3"><p class="what">Tampered sensor software</p><p class="txt">The signature check fails, so the sensor is isolated until verified software is restored.</p></div>
+</div>
+<p class="footer">Try it: xxpacificxx.github.io/aerimune/demo · All demo data is simulated</p>
+<aside>These four cases come from a scripted run of the code, and the live demo lets you trigger each one yourself. The point is that the system avoids false alarms, acts quickly on a real rise, and can’t be fooled by a fake device or modified software.</aside>
+</section>

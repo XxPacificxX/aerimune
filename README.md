@@ -4,7 +4,8 @@
 <a href="https://xxpacificxx.github.io/aerimune/demo/"><b>Try the live demo</b></a> ·
 <a href="https://xxpacificxx.github.io/aerimune/"><b>Project website</b></a> ·
 <a href="report/Aerimune-report.pdf"><b>Read the report</b></a> ·
-<a href="report/Aerimune-pharmacy-brief.pdf"><b>Pharmacy brief</b></a>
+<a href="report/Aerimune-pharmacy-brief.pdf"><b>Pharmacy brief</b></a> ·
+<a href="outreach/Aerimune-pitch-deck.pdf"><b>Pitch deck</b></a>
 </p>
 
 Aerimune is a student research concept: a small unit that senses airborne viruses early, confirms what it sees, and cleans a room's air before an outbreak grows. *Aerimune* = *aero* (air) + *immune*.
@@ -88,6 +89,8 @@ Full summary: [`docs/safety-and-ethics.md`](docs/safety-and-ethics.md).
 | --- | --- | --- |
 | Review of the design from bioengineering, chemistry, environmental engineering or computer science | An independent study or senior project covering the software and electronics | An introduction to a lab that could evaluate a prototype cartridge with non-infectious control materials |
 
+The [professor outreach kit](outreach) has the 8-slide [pitch deck](outreach/Aerimune-pitch-deck.pdf), a [talk track](outreach/talk-track.md) for each slide, and an [email template](outreach/outreach-email.md) with a follow-up.
+
 ---
 
 ## Run it yourself
@@ -121,6 +124,7 @@ The `site/` folder holds the website (`index.html`) and the demo (`demo/index.ht
 | [`site/`](site) | Project website and the interactive demo (`site/demo/`), ready to host |
 | [`docs/`](docs) | Concept brief, architecture, biosensor design, safety and ethics, bench demo |
 | [`report/`](report) | Full PDF report, a 2-page pharmacy brief, and the scripts that build them |
+| [`outreach/`](outreach) | Professor outreach kit: pitch deck PDF, its slide source, talk track and email template |
 | [`brand/`](brand) | Logo, wordmarks for light and dark backgrounds, banner and brand guide |
 
 ## Credits
